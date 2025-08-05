@@ -1,0 +1,112 @@
+
+
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head id="Head1"><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta http-equiv="X-UA-Compatible" content="IE=edge" /><title>
+	Portal Educacional
+</title>
+    <!-- IMAGEM FAVICON ↓ -->
+    <link href="../Imagens/icon/favicon.ico" rel="shortcut icon" type="image/x-icon" /><link href="Estilos/CSS/EstiloPadrao/EstiloPadraoMasterPortal.css" rel="stylesheet" />
+    <script type="text/javascript">
+        document.onkeydown = function () {
+
+            if (window.event && window.event.keyCode == 116) { // Capture and remap F5
+                window.event.keyCode = 505;
+            }
+
+            if (window.event && window.event.keyCode == 505) { // New action for F5
+                return false;
+                // Must return false or the browser will refresh anyway
+            }
+        }
+
+    </script>
+
+    <script type="text/javascript">
+          // disable backspace button
+          function killBackSpace(e) {
+              e = e ? e : window.event;
+              var t = e.target ? e.target : e.srcElement ? e.srcElement : null;
+              if (t && t.tagName && (t.type && /(password)|(text)|(file)/.test(t.type.toLowerCase())) || t.tagName.toLowerCase() == 'textarea')
+                  return true;
+              var k = e.keyCode ? e.keyCode : e.which ? e.which : null;
+              if (k == 8) {
+                  if (e.preventDefault)
+                      e.preventDefault();
+                  return false;
+              };
+              return true;
+          };
+          if (typeof document.addEventListener != 'undefined')
+              document.addEventListener('keydown', killBackSpace, false);
+          else if (typeof document.attachEvent != 'undefined')
+              document.attachEvent('onkeydown', killBackSpace);
+          else {
+              if (document.onkeydown != null) {
+                  var oldOnkeydown = document.onkeydown;
+                  document.onkeydown = function (e) {
+                      oldOnkeydown(e);
+                      killBackSpace(e);
+                  };
+              }
+              else
+                  document.onkeydown = killBackSpace;
+          }
+    </script>
+
+    <script type="text/javascript">
+        <!--
+
+            //Disable right mouse click Script
+            //By Maximus (maximus@nsimail.com) w/ mods by DynamicDrive
+            //For full source code, visit http://www.dynamicdrive.com
+
+            var message = "Function Disabled!";
+
+            ///////////////////////////////////
+            function clickIE4() {
+                if (event.button == 2) {
+                    alert(message);
+                    return false;
+                }
+            }
+
+            function clickNS4(e) {
+                if (document.layers || document.getElementById && !document.all) {
+                    if (e.which == 2 || e.which == 3) {
+                        alert(message);
+                        return false;
+                    }
+                }
+            }
+
+            if (document.layers) {
+                document.captureEvents(Event.MOUSEDOWN);
+                document.onmousedown = clickNS4;
+            }
+            else if (document.all && !document.getElementById) {
+                document.onmousedown = clickIE4;
+            }
+
+            document.oncontextmenu = new Function("return false")
+
+        // -->
+    </script>
+</head>
+<body>
+    <form method="post" action="./Portal.aspx" id="form1">
+<div class="aspNetHidden">
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="jaSNQcrIuEHosB+er2Afi+iXtDGS+yyn9tBruXlynQzyCl0GT+jnNyYRqpoCvlTwbD5YBT7hFms3Ab1gzKderJc6QaD0yw5WC5VJbaK+E+m9h1s6L/H98lWCAnUupXOdEsC8TWlLd42z10mTzcMX+AnzT9UjF7N/jtOR1DtlSHeVi1VU" />
+</div>
+
+<div class="aspNetHidden">
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="AEE5B949" />
+</div>
+        <div>
+            <iframe src="Default.aspx?Autentica=MDUvMDgvMjAyNSAwMDowMDowMA==" id="InlineFrame1" name="InlineFrame1" class="iframeFull" frameborder="0"></iframe>
+        </div>
+    </form>
+</body>
+</html>
